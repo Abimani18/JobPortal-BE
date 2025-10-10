@@ -13,6 +13,15 @@ const UserSchema = mongoose.Schema({
         type:String,
         require:true
     },
+    phone:{
+        type:String,
+        require:true
+    },
+    workstatus:{
+        type:String,
+        enum: ["fresher", "experience"], default: "fresher",
+        require:true
+    },
     role: { 
         type: String,
         enum: ["admin", "user"], default: "user" 

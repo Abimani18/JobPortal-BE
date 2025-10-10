@@ -6,7 +6,7 @@ mongoose.connect(Config.MONGODB_URL)
 .then(()=>{
     console.log("Mongodb Connected Successfully...👍");  
     app.listen(Config.PORT,()=>{
-        console.log(`server running on ${Config.PORT || "3333"}...🌍`)
+        console.log(`server running on ${Config.PORT || "3001"}...🌍`)
     })
 }).catch((error)=>{
     console.log(error.meessage)
