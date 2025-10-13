@@ -59,4 +59,4 @@ const JobSchema = mongoose.Schema({
     }
 }, { timestamps: true })
 
-module.exports = mongoose.model("job",JobSchema,"jobs");
+module.exports = mongoose.model("Job",JobSchema,"jobs");

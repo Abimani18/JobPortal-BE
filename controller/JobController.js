@@ -80,7 +80,7 @@ const JobController = {
   applyJob: async (req, res) => {
   try {
     const { jobId } = req.params;  // get job id from URL
-    const { name, email, phone, jobTitle, jobType, description, termsAccepted } = req.body;
+    const { name, email, phone,whatsapp,city,education,experience,expectedSalary,joining, jobTitle, jobType, description, termsAccepted } = req.body;
      const existingApplication = await JobApplication.findOne({ email, job: jobId });
     if (existingApplication) {
       return res.status(400).json({ message: "You have already applied for this job." });
@@ -101,6 +101,12 @@ const JobController = {
       name,
       email,
       phone,
+      whatsapp,
+      city,
+      education,
+      experience,
+      expectedSalary,
+      joining,
       jobTitle,
       jobType,
       description,
@@ -143,7 +149,7 @@ const JobController = {
   },
 
     // Get Application by job id
-   getApplicationByJobId: async (req, res) => {
+getApplicationByJobId: async (req, res) => {
   try {
     const { jobId } = req.params;
 
@@ -189,7 +195,31 @@ deleteApplicationById:async(req,res)=>{
   } catch (error) {
     console.log(error.message);
   }
+},
+// Get all jobs applied by a user
+getUserAppliedJobs: async (req, res) => {
+  try {
+    const userId = req.params.id; // read from route parameter
+    if (!userId) return res.status(400).json({ message: "userId is required" });
+
+    // Find all applications for this user and populate the job details
+    const applications = await JobApplication
+      .find(userId)
+      // fetch job details
+
+    if (!applications.length) {
+      return res.status(404).json({ message: "No applied jobs found for this user" });
+    }
+
+    res.status(200).json({
+      message: "User applied jobs",
+      appliedJobs: applications,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 }
+
 
 };
 

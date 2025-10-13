@@ -25,6 +25,8 @@ const upload = multer({ storage });
 const JobRouter = express.Router();
 
 // Job Application Routes
+// Corrected spelling and param usage
+JobRouter.get("/applied-jobs/:id", JobController.getUserAppliedJobs);
 JobRouter.get("/applications", JobController.getAllApplications);
 JobRouter.get("/applications/:id", JobController.getApplicationById);
 JobRouter.get("/applications/job/:jobId", JobController.getApplicationByJobId);
